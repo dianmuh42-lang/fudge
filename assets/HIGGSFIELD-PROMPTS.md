@@ -82,6 +82,23 @@ result than the original brief, so it stands as delivered.
 > **Colour treatment** As asset 01 (matching the hero and origin film) —
 > desaturated, warm highlights against cool shadows, fine grain.
 
+### Client revision — 2026-12-02: more artistic, more distance
+
+**Client feedback on the close-up reference:** “Don’t like this”; “I look scary mate”; “Tooooo close”; “I should be in a distance”; “Should look more artistic rather than just a rapper lol.”
+
+**Direction:** Replace the intimidating tight face close-up with an atmospheric, editorial, art-directed portrait in which Fudge is viewed **from a distance**. This applies to the homepage hero poster and both desktop/mobile hero films; extend the same principle to other prominent portrait sequences where framing repeats the criticised crop. Keep the distinctive Fudge identity and visual language, but make the overall image feel like a multidisciplinary artist/entrepreneur rather than a conventional rap-music promo.
+
+**Production prompt (image-to-image, real Fudge reference mandatory):**
+> A cinematic editorial portrait of Fudge Jarcheh standing alone in a large, minimal architectural studio/gallery space. A medium-wide to wide composition, with his full body visible and the figure occupying roughly 25–40% of the frame height, placed slightly off-centre to create purposeful negative space and a gallery-photography sensibility. Calm, thoughtful, quietly self-assured body language, relaxed shoulders and natural hands, looking across the space or only softly towards camera; no confrontational stare. Subtle sculptural lighting, soft blue atmospheric shadows with restrained warm amber accents, textured surfaces, 35mm film grain, cinematic depth, art-book editorial styling. Elegant and unexpected, sophisticated and conceptual. A visual expression of an entrepren-artist across music, design, technology and culture. Preserve Fudge's recognisable facial features, proportions and styling from his actual reference photography. No extreme close-ups, no oversized face, no aggressive expression, no generic rapper promo styling, no nightclub/neon cliché, no exaggerated accessories, no face distortion, no typography embedded in the image.
+
+**Moving-image direction:** Begin with a composed full-body wide establishing frame and use a subtle lateral dolly or very gradual drift / pull-back. Maintain a medium-wide or wide framing *through the final frame*, never ending in a facial close-up. Keep the movement smooth, single-shot and reversible for scroll scrubbing. Protect negative space for the hero headline and CTAs, and make sure the subject remains legible on desktop and the native 9:16 mobile composition.
+
+**Required deliverables:** Regenerate `assets/images/hero-poster.jpg`, `assets/images/hero-poster-portrait.jpg`, and the complete `assets/videos/hero-film*` size/format variants documented below. Do **not** merely zoom out the existing close-up asset with CSS: that cannot recover the missing environmental composition. Validate still/video consistency, mobile crop, legibility and scroll-scrub playback before replacing shipped assets. Keep the site architecture, visual identity, copy and navigation intact.
+
+**Approval criterion:** Fudge appears clearly in an artistic environment at a comfortable viewing distance; the image feels intriguing and refined, not threatening or like a stereotypical rapper promotional portrait.
+
+---
+
 ### 07 — `assets/videos/hero-film*` — **DELIVERED**
 Supplied as a finished 1920×1080 / 24fps / 5s clip generated from the reference
 photograph. It is live as the scroll-scrubbed hero, on both desktop and mobile.
