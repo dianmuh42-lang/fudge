@@ -60,8 +60,8 @@
         'Fudge Jarcheh <span>Entrepren-Artist</span>' +
       '</a>' +
       '<nav class="nav__desktop" aria-label="Primary"><ul class="nav__list">' + links + '</ul></nav>' +
-      '<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">' +
-        '<span></span><span class="u-visually-hidden">Menu</span>' +
+      '<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">' +
+        '<span class="nav__toggle-icon" aria-hidden="true"></span>' +
       '</button>';
 
     var menu = el('div', 'menu');
@@ -88,12 +88,15 @@
     function setOpen(v) {
       open = v;
       toggle.setAttribute('aria-expanded', String(v));
+      toggle.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
+      host.classList.toggle('is-menu-open', v);
+      if (v) host.classList.remove('is-hidden');
       menu.classList.toggle('is-open', v);
       document.body.classList.toggle('is-locked', v);
       if (v) {
         lastFocus = document.activeElement;
         var first = menu.querySelector('.menu__link');
-        if (first) setTimeout(function () { first.focus(); }, 380);
+        if (first) setTimeout(function () { if (open && document.activeElement === toggle) first.focus(); }, 380);
       } else if (lastFocus) {
         lastFocus.focus();
       }
@@ -104,7 +107,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && open) setOpen(false);
       if (e.key === 'Tab' && open) {
-        var f = menu.querySelectorAll('a, button');
+        var f = [toggle].concat(Array.from(menu.querySelectorAll('a, button')));
         if (!f.length) return;
         var first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
