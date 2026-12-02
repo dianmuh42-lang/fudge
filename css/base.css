@@ -276,22 +276,27 @@ button { cursor: pointer; }
   margin-right: -10px;
 }
 @media (max-width: 900px) { .nav__toggle { display: inline-flex; } }
-.nav__toggle span {
+.nav__toggle .nav__toggle-icon {
   display: block; position: relative;
-  width: 24px; height: 1px; background: var(--paper);
+  width: 24px; height: 2px; background: var(--paper);
   transition: transform var(--dur-2) var(--ease-out), background var(--dur-1) linear;
 }
-.nav__toggle span::before,
-.nav__toggle span::after {
+.nav__toggle .nav__toggle-icon::before,
+.nav__toggle .nav__toggle-icon::after {
   content: ""; position: absolute; left: 0;
   width: 24px; height: 1px; background: var(--paper);
   transition: transform var(--dur-2) var(--ease-out);
 }
-.nav__toggle span::before { top: -7px; }
-.nav__toggle span::after  { top: 7px; }
-.nav__toggle[aria-expanded="true"] span { background: transparent; }
-.nav__toggle[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
-.nav__toggle[aria-expanded="true"] span::after  { transform: translateY(-7px) rotate(-45deg); }
+.nav__toggle .nav__toggle-icon::before { top: -7px; }
+.nav__toggle .nav__toggle-icon::after  { top: 7px; }
+.nav__toggle[aria-expanded="true"] .nav__toggle-icon { background: transparent; }
+.nav__toggle[aria-expanded="true"] .nav__toggle-icon::before { transform: translateY(7px) rotate(45deg); }
+.nav__toggle[aria-expanded="true"] .nav__toggle-icon::after  { transform: translateY(-7px) rotate(-45deg); }
+
+.nav.is-menu-open { z-index: calc(var(--z-menu) + 1); mix-blend-mode: normal; background: var(--ink); transform: none; opacity: 1; }
+.nav__toggle { flex-shrink: 0; cursor: pointer; }
+.nav__toggle:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .nav__toggle .nav__toggle-icon, .nav__toggle .nav__toggle-icon::before, .nav__toggle .nav__toggle-icon::after { transition: none; } }
 
 /* Full-screen mobile menu */
 .menu {
@@ -301,7 +306,7 @@ button { cursor: pointer; }
   padding: calc(var(--s-9) + var(--s-5)) var(--gutter) var(--s-7);
   clip-path: inset(0 0 100% 0);
   transition: clip-path 760ms var(--ease-film);
-  visibility: hidden;
+  visibility: hidden; overflow-y: auto; overscroll-behavior: contain;
 }
 .menu.is-open { clip-path: inset(0 0 0 0); visibility: visible; }
 
