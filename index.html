@@ -13,19 +13,18 @@
 <meta property="og:title" content="Fudge Jarcheh: Entrepren-Artist">
 <meta property="og:description" content="Entrepreneur. Artist. Creator. Technologist. Building at the intersection of business, technology, music and creativity.">
 <meta property="og:url" content="https://fudgejarcheh.com/">
-<meta property="og:image" content="https://fudgejarcheh.com/assets/images/hero-poster.jpg">
+<meta property="og:image" content="https://fudgejarcheh.com/assets/images/editorial-stage.webp">
 <meta property="og:image:alt" content="Fudge Jarcheh in a wide-brim peace-sign hat and round sunglasses, lit deep blue with a warm amber rim.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fudge Jarcheh: Entrepren-Artist">
 <meta name="twitter:description" content="Entrepreneur. Artist. Creator. Technologist. People are the frequency.">
-<meta name="twitter:image" content="https://fudgejarcheh.com/assets/images/hero-poster.jpg">
+<meta name="twitter:image" content="https://fudgejarcheh.com/assets/images/editorial-stage.webp">
 
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/mark.svg">
 <link rel="manifest" href="site.webmanifest">
 
-<link rel="preload" as="image" href="assets/images/hero-poster.jpg" media="(min-width: 761px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/images/hero-poster-portrait.jpg" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/images/editorial-stage.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
@@ -86,6 +85,13 @@
   ]
 }
 </script>
+<style>
+  #hero .hero__film--editorial { inset: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 75% 48%, #172631 0%, #080c10 48%, #000 85%); }
+  #hero .hero__film--editorial > img { position: absolute; right: 5%; top: 7%; width: 48%; height: 86%; object-fit: contain; object-position: center; mask-image: radial-gradient(ellipse at center, #000 55%, transparent 77%); }
+  @media (max-width: 760px) {
+    #hero .hero__film--editorial > img { right: 0; top: 2%; width: 100%; height: 70%; }
+  }
+</style>
 </head>
 <body>
 
@@ -108,23 +114,12 @@
   <div class="scene__stage hero__stage">
 
     <div class="layer layer--media">
-      <!-- The scroll IS the transport: engine.js maps scene progress onto
-           currentTime. The film ships two crops — a 16:9 master for
-           tablet/desktop and a true 9:16 centre crop for phones — and
-           engine.js resolves source, poster and this background-image
-           together by viewport, so a phone never pulls the landscape
-           master. The poster is on screen before the first byte of
-           video arrives, and stays there if video never loads at all. -->
-      <div class="hero__film stage-media depth-3" data-range="0 1" data-anim="zoom-in"
-           style="--from:1.02;--to:1.16;background-image:url(assets/images/hero-poster.jpg)">
-        <video data-scrub-video
-               preload="none" muted playsinline disablepictureinpicture
-               poster="assets/images/hero-poster.jpg"
-               data-poster-landscape="assets/images/hero-poster.jpg"
-               data-poster-portrait="assets/images/hero-poster-portrait.jpg"
-               data-film-base="assets/videos/hero-film"
-               width="1280" height="720"
-               aria-label="Fudge Jarcheh in a wide-brim peace-sign hat and round sunglasses, lit deep blue with a warm amber rim, in a dark studio."></video>
+      <!-- Client revision: use the existing wider editorial portrait until
+           a new wide-framed scroll film is approved. Keep scroll-driven motion
+           without pushing into the face. Original film assets remain intact. -->
+      <div class="hero__film hero__film--editorial stage-media depth-3" data-range="0 1" data-anim="zoom-out"
+           style="--from:1.04;--to:1">
+        <img src="assets/images/editorial-stage.webp" alt="Fudge Jarcheh in a relaxed editorial portrait with open hands and atmospheric studio lighting." width="1500" height="2000" fetchpriority="high" decoding="async">
       </div>
       <div class="hero__scrim" aria-hidden="true" data-range="0 1" data-anim="fade-out"></div>
     </div>
