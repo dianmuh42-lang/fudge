@@ -88,12 +88,17 @@
 <style>
   #hero .hero__film--editorial { inset: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 76% 42%, #233641 0%, #10171c 34%, #050709 67%, #000 100%); }
   #hero .hero__film--editorial > img { position: absolute; right: 4%; top: 5%; width: 52%; height: 90%; object-fit: contain; object-position: center; mask-image: radial-gradient(ellipse 75% 80% at 50% 48%, #000 55%, transparent 100%); }
+  #hero .hero__film--editorial > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  @media (prefers-reduced-motion: reduce) {
+    #hero .hero__film--editorial > video { display: none; }
+  }
   #hero .hero__scrim { background: linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.65) 35%, transparent 72%), linear-gradient(to top, rgba(0,0,0,.8), transparent 45%); }
   @media (min-width: 761px) and (max-width: 1024px) {
     #hero .hero__film--editorial > img { right: 1%; width: 58%; }
   }
   @media (max-width: 760px) {
     #hero .hero__film--editorial > img { right: 5%; top: 3%; width: 90%; height: 64%; }
+    #hero .hero__film--editorial > video { height: 72%; }
     #hero .hero__scrim { background: linear-gradient(to top, #000 5%, rgba(0,0,0,.86) 35%, rgba(0,0,0,.22) 75%, rgba(0,0,0,.2)); }
   }
 </style>
@@ -119,12 +124,10 @@
   <div class="scene__stage hero__stage">
 
     <div class="layer layer--media">
-      <!-- Client revision: use the existing wider editorial portrait until
-           a new wide-framed scroll film is approved. Keep scroll-driven motion
-           without pushing into the face. Original film assets remain intact. -->
       <div class="hero__film hero__film--editorial stage-media depth-3" data-range="0 1" data-anim="zoom-out"
            style="--from:1.04;--to:1">
         <img src="assets/images/editorial-stage.webp" alt="Fudge Jarcheh in a relaxed editorial portrait with open hands and atmospheric studio lighting." width="1500" height="2000" fetchpriority="high" decoding="async">
+        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" src="assets/videos/hero-fudge-avc.mp4"></video>
       </div>
       <div class="hero__scrim" aria-hidden="true" data-range="0 1" data-anim="fade-out"></div>
     </div>
