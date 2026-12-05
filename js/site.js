@@ -382,7 +382,7 @@
   }
 
   /* ============================================================
-     CONTACT — front-end interaction, no backend required
+     CONTACT — validation and delivery
      ============================================================ */
 
   function initContact() {
@@ -390,6 +390,9 @@
     if (!form) return;
 
     var fields = Array.prototype.slice.call(form.querySelectorAll('input, textarea, select'));
+    var submit = form.querySelector('[type=submit]');
+    var status = form.querySelector('[data-form-status]');
+    var fallback = form.querySelector('[data-form-fallback]');
 
     function setError(input, msg) {
       var field = input.closest('.field');
@@ -403,6 +406,9 @@
     function validate(input) {
       var v = (input.value || '').trim();
       if (input.required && !v) { setError(input, 'Required'); return false; }
+      if (input.maxLength > 0 && v.length > input.maxLength) {
+        setError(input, 'Use ' + input.maxLength + ' characters or fewer'); return false;
+      }
       if (input.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
         setError(input, 'Enter a valid email address'); return false;
       }
@@ -420,35 +426,53 @@
       });
     });
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
+      if (submit.disabled) return;
+      status.textContent = '';
+      fallback.hidden = true;
       var ok = true, firstBad = null;
       fields.forEach(function (f) {
         if (!validate(f)) { ok = false; if (!firstBad) firstBad = f; }
       });
-      if (!ok) { if (firstBad) firstBad.focus(); return; }
+      if (!ok) {
+        status.textContent = 'Please check the highlighted fields.';
+        firstBad.focus();
+        return;
+      }
 
       var data = {};
       fields.forEach(function (f) { data[f.name] = (f.value || '').trim(); });
 
-      var subject = '[' + (data.reason || 'General') + '] ' + data.name;
-      var bodyText =
-        'Name: ' + data.name + '\n' +
-        'Email: ' + data.email + '\n' +
-        'Reason: ' + (data.reason || 'General') + '\n\n' +
-        data.message + '\n';
+      submit.disabled = true;
+      status.textContent = 'Sending your message…';
+      try {
+        var response = await fetch(BASE + 'api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (!response.ok || !(await response.json()).sent) throw new Error('Delivery failed');
+      } catch (error) {
+        var body = 'Name: ' + data.name + '\nEmail: ' + data.email +
+          '\nReason: ' + data.reason + '\n\n' + data.message;
+        fallback.href = 'mailto:' + site.contactEmail +
+          '?subject=' + encodeURIComponent('Website enquiry: ' + data.reason) +
+          '&body=' + encodeURIComponent(body);
+        status.textContent = 'We couldn’t confirm delivery. You can try again or email us directly.';
+        fallback.hidden = false;
+        return;
+      } finally {
+        submit.disabled = false;
+      }
 
-      var mailto = 'mailto:' + (site.contactEmail || '') +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(bodyText);
-
+      status.textContent = '';
       var panel = el('div', 'form-success');
       panel.setAttribute('role', 'status');
       panel.innerHTML =
-        '<span class="t-meta t-meta--accent">Message ready</span>' +
+        '<span class="t-meta t-meta--accent">Message sent</span>' +
         '<h3 class="t-h3">Thank you, ' + esc(data.name.split(' ')[0]) + '.</h3>' +
-        '<p class="t-body">This site runs without a backend, so your message opens in your email client with everything already filled in. Send it and it reaches the right inbox.</p>' +
-        '<a class="btn" href="' + mailto + '">Open in email ' + ARROW + '</a>' +
+        '<p class="t-body">Your enquiry was sent. We’ll reply to the email address you provided.</p>' +
         '<button class="link" type="button" data-reset>Write another message</button>';
 
       form.hidden = true;

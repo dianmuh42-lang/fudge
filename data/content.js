@@ -16,7 +16,7 @@ window.FJ.site = {
   motto: 'People Are The Frequency.',
   origin: 'https://fudgejarcheh.com',
   /* Set these once and every mailto / contact route follows. */
-  contactEmail: 'hello@fudgejarcheh.com',
+  contactEmail: 'fudge@frequencydigital.group',
   nav: [
     { label: 'Home',     href: 'index.html',          root: 'index.html' },
     { label: 'About',    href: 'pages/about.html',    root: 'about.html' },
