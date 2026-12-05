@@ -96,7 +96,7 @@
   }
   @media (max-width: 760px) {
     #hero .hero__film--editorial > img { right: 5%; top: 3%; width: 90%; height: 64%; }
-    #hero .hero__film--editorial > video { height: 72%; }
+    #hero .hero__film--editorial { --hero-zoom-start: 1; }
     #hero .hero__scrim { background: linear-gradient(to top, #000 5%, rgba(0,0,0,.86) 35%, rgba(0,0,0,.22) 75%, rgba(0,0,0,.2)); }
   }
 </style>
@@ -123,7 +123,7 @@
 
     <div class="layer layer--media">
       <div class="hero__film hero__film--editorial stage-media depth-3" data-range="0 1" data-anim="zoom-out"
-           style="--from:1.04;--to:1">
+           style="--from:var(--hero-zoom-start,1.04);--to:1">
         <img src="assets/images/editorial-stage.webp" alt="Fudge Jarcheh in a relaxed editorial portrait with open hands and atmospheric studio lighting." width="1500" height="2000" fetchpriority="high" decoding="async">
         <video data-scrub-video data-src="assets/videos/hero-fudge-avc.mp4" preload="none" muted playsinline disablepictureinpicture aria-hidden="true"></video>
       </div>
